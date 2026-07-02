@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Orthopaedic Consultation | OrthoNow</title>
+<meta name="description" content="Get an expert opinion on your knee or back pain. Book a consultation with an orthopaedic specialist at OrthoNow, Bengaluru.">
+
+<!--
+  PERFORMANCE NOTE (for the PageSpeed 90+ requirement):
+  - Zero external requests: no web fonts, no image files, no icon libraries, no CSS/JS frameworks.
+  - System font stack only (renders instantly, zero font-swap layout shift).
+  - The only "graphic" is a single inline SVG line motif (a few bytes, no network round-trip).
+  - CSS and JS are inlined in this one file, so there is exactly one HTTP request for the whole page.
+-->
+
+<style>
+  /* ---- Design tokens ---- */
+  :root {
+    --bg: #F3F5F4;
+    --surface: #FFFFFF;
+    --ink: #14313D;        /* deep slate-teal — primary text & trust color */
+    --ink-soft: #4A5C63;   /* secondary text */
+    --accent: #E8623D;     /* warm coral — CTA / urgency */
+    --accent-dark: #C94F2E;
+    --success: #2F7D5C;
+    --line: #DCE3E1;
+    --radius: 10px;
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---- Top trust strip ---- */
+  .trust-strip {
+    background: var(--ink);
+    color: #EAF0EE;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 8px 12px;
+  }
+
+  /* ---- Header ---- */
+  header {
+    padding: 20px 0 8px;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .logo span { color: var(--accent); }
+
+  /* ---- Hero ---- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 28px 0 56px;
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 16px 0 40px; }
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: #FCE7E0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4.4vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+
+  .sub {
+    font-size: clamp(16px, 2vw, 18px);
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+    max-width: 46ch;
+  }
+
+  /* Signature element: a quiet inline-SVG line motif referencing posture/spine —
+     no stock photography, keeps payload tiny, reinforces the subject without noise. */
+  .motif {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    opacity: 0.9;
+  }
+
+  .credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .credential {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .credential strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  /* ---- Form card ---- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 1px 2px rgba(20, 49, 61, 0.06);
+  }
+
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+  .card .card-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  input[type="text"], input[type="tel"] {
+    width: 100%;
+    font-size: 16px; /* prevents iOS auto-zoom on focus */
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: #FBFCFC;
+  }
+  input:focus {
+    outline: 3px solid #B9D6CE;
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+
+  .cta-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+  }
+  .cta-btn:hover { background: var(--accent-dark); }
+  .cta-btn:active { transform: scale(0.99); }
+  .cta-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .microcopy {
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* ---- Thank-you state (swapped in, no reload) ---- */
+  .thankyou {
+    text-align: center;
+    padding: 12px 4px 4px;
+  }
+  .thankyou .check {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: #E4F3EC;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .thankyou h2 { margin: 0 0 8px; }
+  .thankyou p { color: var(--ink-soft); font-size: 14px; margin: 0; }
+
+  .hidden { display: none; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 32px 0 40px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="trust-strip">9 clinics across Bengaluru, Hyderabad &amp; Chennai · Same-week appointments</div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo">Ortho<span>Now</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Knee &amp; Back Pain Specialists</span>
+        <h1>That knee pain isn't going away on its own.</h1>
+        <p class="sub">Get an expert orthopaedic opinion before it slows you down further. Book a consultation with a specialist at OrthoNow — most patients are seen within the week.</p>
+
+        <!-- Signature motif: minimal line-art referencing posture/spine, tied to the subject -->
+        <svg class="motif" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a seated posture with a highlighted spine curve">
+          <path d="M40 120 C 60 60, 90 40, 120 40 L 210 40" stroke="#DCE3E1" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M120 40 C 128 60, 128 85, 118 105" stroke="#E8623D" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="120" cy="30" r="14" fill="#14313D"/>
+          <circle cx="118" cy="105" r="7" fill="#E8623D"/>
+        </svg>
+
+        <div class="credentials">
+          <div class="credential"><strong>40,000+</strong>patients treated</div>
+          <div class="credential"><strong>MS (Ortho)</strong>specialist-led consultations</div>
+          <div class="credential"><strong>9 clinics</strong>across 3 cities</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- Default state: booking form -->
+        <div id="form-state">
+          <h2>Book your consultation</h2>
+          <p class="card-sub">Takes under a minute. Our care team calls you back to confirm a slot.</p>
+
+          <form id="consult-form" novalidate>
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Priya Menon" required autocomplete="name">
+
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required autocomplete="tel" inputmode="tel" pattern="[0-9]{10}" maxlength="10">
+
+            <button type="submit" class="cta-btn">Book My Consultation</button>
+            <p class="microcopy">No spam calls. We'll only reach out to confirm your appointment.</p>
+          </form>
+        </div>
+
+        <!-- Thank-you state: hidden until submit, swapped in via JS, no page reload -->
+        <div id="thankyou-state" class="thankyou hidden">
+          <div class="check">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 12.5L9.5 18L20 6" stroke="#2F7D5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2>Request received</h2>
+          <p>Our care team will call <span id="thankyou-name">you</span> within 2 hours to confirm your slot and nearest clinic.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>OrthoNow · 9 clinics in Bengaluru, Hyderabad &amp; Chennai</footer>
+  </div>
+
+  <script>
+    // Ensure dataLayer exists even if GTM hasn't finished loading yet
+    window.dataLayer = window.dataLayer || [];
+
+    document.getElementById('consult-form').addEventListener('submit', function (e) {
+      e.preventDefault(); // stop native submit — no page reload
+
+      var nameField = document.getElementById('name');
+      var phoneField = document.getElementById('phone');
+      var name = nameField.value.trim();
+      var phone = phoneField.value.trim();
+
+      // Minimal client-side validation — keep the 2-field form frictionless
+      if (!name || phone.length !== 10) {
+        alert('Please enter your name and a valid 10-digit phone number.');
+        return;
+      }
+
+      // Fire the dataLayer push on SUBMIT (not on page load) — this is what
+      // the Loom walkthrough demonstrates live in the browser console.
+      window.dataLayer.push({
+        event: 'consultation_form_submitted',
+        form_location: 'landing_page',
+        campaign: 'get_expert_opinion_knee_back',
+        lead_source: 'google_ads'
+      });
+
+      // In production this fetch call would POST to the HubSpot Forms API
+      // (see Task 03 for the full integration design). Left commented out
+      // here since this file has no live backend to submit to.
+      //
+      // fetch('https://api.hsforms.com/submissions/v3/integration/submit/...', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ fields: [
+      //     { name: 'firstname', value: name },
+      //     { name: 'phone', value: phone }
+      //   ]})
+      // });
+
+      // Swap in the thank-you state — no reload, per the brief
+      document.getElementById('thankyou-name').textContent = name;
+      document.getElementById('form-state').classList.add('hidden');
+      document.getElementById('thankyou-state').classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
