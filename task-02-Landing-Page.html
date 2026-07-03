@@ -326,6 +326,15 @@
         lead_source: 'google_ads'
       });
 
+      // NOTE: a dataLayer.push() alone does NOT print anything to the console —
+      // it silently updates the array. This explicit log is here so the push
+      // is visible live during the Loom demo. In a real GTM setup this line
+      // wouldn't be needed (GTM's own debug/preview mode reads the array
+      // directly), but for demoing without GTM actually installed, this proves
+      // the push fired and shows its exact contents.
+      console.log('dataLayer push fired:', window.dataLayer[window.dataLayer.length - 1]);
+      console.log('Full dataLayer array:', window.dataLayer);
+
       // In production this fetch call would POST to the HubSpot Forms API
       // (see Task 03 for the full integration design). Left commented out
       // here since this file has no live backend to submit to.
